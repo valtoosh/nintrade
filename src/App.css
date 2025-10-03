@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure Wallpoet font loads with fallback */
+@font-face {
+  font-family: 'Wallpoet';
+  src: url('/fonts/Wallpoet-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Skranji';
+  src: url('/fonts/Skranji-Bold.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Force light mode and fix Safari background */
+@media (prefers-color-scheme: dark) {
+  html, body, #root {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-background-color: #ffffff !important; /* Safari-specific */
+  }
+}
+
+html, body {
+  scroll-behavior: smooth;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #000000;
+  -webkit-overflow-style: auto; /* Safari fallback */
+}
+
+body {
+  font-family: 'Wallpoet', 'Skranji', 'Courier New', sans-serif;
+  overflow-y: auto;
+  -webkit-overflow-style: auto; /* Safari smooth scrolling fix */
+}
+
+/* Main container setup */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  background-color: #ffffff;
+  -webkit-overflow-style: auto; /* Ensure Safari respects overflow */
+}
+
+/* Hide scrollbars - Safari, Chrome, Firefox */
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar {
+  display: none;
+  width: 0 !important; /* Safari-specific hide */
+  height: 0 !important;
+}
+
+body,
+#root {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  -webkit-overflow-scrolling: touch; /* Reverted with fallback */
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 360px) {
+  #root {
+    width: 360px;
+    -webkit-overflow-style: auto; /* Safari fix */
+  }
+}
+
+@media (min-width: 400px) and (max-width: 768px) {
+  #root {
+    max-width: 400px;
+    -webkit-overflow-style: auto;
+  }
+}
+
+@media (min-width: 769px) {
+  #root {
+    max-width: 768px;
+    -webkit-overflow-style: auto;
+  }
+}
+
+/* Force white background and black text for chat input */
+input.p-1.border.border-gray-300 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-appearance: none; /* Safari input styling fix */
+}
+
+/* Logo styles */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Force white background for search bars */
+input.p-2.border.rounded.text-black,
+input.w-64.p-2.border.rounded {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-appearance: none; /* Safari fix */
+}
+
+/* Animation */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}

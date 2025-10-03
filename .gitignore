@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables - NEVER COMMIT
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+
+# Text files that might contain secrets
+src/**/*.txt
+src/.txt
+*.txt
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
